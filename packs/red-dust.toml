@@ -1,0 +1,311 @@
+[pack]
+formatVersion = 1
+name = "Red Dust"
+author = "dev-vinicius-andrade"
+description = "A frontier colony under a rust-orange sky, printed like a field manual. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1326
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+y = 0
+width = "100%"
+height = 96
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-red-dust-traffic"
+x = 0
+y = 112
+width = "70%"
+height = 380
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-red-dust-cpu"
+x = 0
+xPct = 70
+y = 112
+width = "30%"
+height = 380
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-red-dust-mem"
+x = 0
+y = 508
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-red-dust-disk"
+x = 0
+xPct = 25
+y = 508
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-red-dust-leases"
+x = 0
+xPct = 50
+y = 508
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+xPct = 75
+y = 508
+width = "25%"
+height = 220
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+y = 774
+width = "50%"
+height = 260
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+xPct = 50
+y = 774
+width = "50%"
+height = 260
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+y = 1050
+width = "100%"
+height = 260
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1326
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+y = 1510
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-red-dust-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Uplink"
+
+[[layouts.dashboard.instances]]
+id = "inst-red-dust-cpu"
+ref = "widget:red-dust-cpu"
+title = "Solar load"
+
+[[layouts.dashboard.instances]]
+id = "inst-red-dust-mem"
+ref = "widget:red-dust-mem"
+title = "Water"
+
+[[layouts.dashboard.instances]]
+id = "inst-red-dust-disk"
+ref = "widget:red-dust-disk"
+title = "Stores"
+
+[[layouts.dashboard.instances]]
+id = "inst-red-dust-leases"
+ref = "widget:red-dust-leases"
+title = "Settlers"
+
+[[widgets]]
+id = "red-dust-cpu"
+type = "config"
+title = "Solar load"
+description = "CPU"
+refreshInterval = 30
+dataSource = "system-cpu"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#2f6b3a"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#c74a00"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#8c1d18"
+label = "Full"
+
+[[widgets]]
+id = "red-dust-mem"
+type = "config"
+title = "Water"
+description = "Memory"
+refreshInterval = 30
+dataSource = "system-memory"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#2f6b3a"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#c74a00"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#8c1d18"
+label = "Full"
+
+[[widgets]]
+id = "red-dust-disk"
+type = "config"
+title = "Stores"
+description = "Disk"
+refreshInterval = 30
+dataSource = "system-disk"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#2f6b3a"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#c74a00"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#8c1d18"
+label = "Full"
+
+[[widgets]]
+id = "red-dust-leases"
+type = "config"
+title = "Settlers"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[scenes]]
+id = "red-dust"
+name = "Red Dust Colony"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#f3c9a0", "#e08a4e", "#a8431f" ]
+angle = 180
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#fff3df", "#e08a4e" ]
+x = 72
+y = 26
+opacity = 0.6
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "hills"
+color = "#8f3614"
+opacity = 0.6
+scale = 2
+speed = 0
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "hills"
+color = "#5b200b"
+opacity = 0.85
+scale = 1
+speed = 0
+
+[[scenes.layers]]
+type = "particles"
+kind = "embers"
+color = "#ffd9b0"
+density = 16
+size = 0.8
+speed = 0.6
+opacity = 0.5
+
+[theme]
+scheme = "hangar"
+mode = "light"
+
+[preferences.layout]
+preset = "enterprise"
+density = "compact"
+fontScale = 1
+navPosition = "right"
+fontFamily = "atkinson-hyperlegible"
+panelShape = "hex"
+backdrop = "custom:red-dust"
+
+[preferences.layout.panelDefaults]
+borderRadius = 4
+shadowDepth = 2
+opacity = 0.94
+
+[preferences.login]
+scene = "custom:red-dust"
+title = "Habitat airlock"
+subtitle = "Brush off the dust and sign in."
+buttonLabel = "Pressurise"
+
+[preferences.brand]
+name = "Red Dust Colony"
+
+[preferences.menu.customLabels]
+dashboard = "Habitat"
+firewall = "Perimeter"
+interfaces = "Airlocks"
+services = "Life support"
+vpn = "Uplinks"
+monitoring = "Survey"
+nat = "Supply routes"
+settings = "Workshop"

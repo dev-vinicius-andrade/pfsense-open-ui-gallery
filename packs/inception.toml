@@ -1,0 +1,321 @@
+# Unofficial fan theme. Not affiliated with or endorsed by the owners of the name.
+# Original artwork only.
+
+[pack]
+formatVersion = 1
+name = "Inception (fan theme)"
+author = "dev-vinicius-andrade"
+description = "A city folding into layers of cool slate and steel blue. Unofficial fan theme inspired by Inception; not affiliated with or endorsed by its owners. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1196
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+y = 0
+width = "100%"
+height = 96
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-inception-states"
+x = 0
+y = 112
+width = "50%"
+height = 200
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-inception-leases"
+x = 0
+xPct = 50
+y = 112
+width = "50%"
+height = 200
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-inception-cpu"
+x = 0
+y = 328
+width = "40%"
+height = 260
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+xPct = 40
+y = 328
+width = "60%"
+height = 260
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "inst-inception-mem"
+x = 0
+y = 604
+width = "30%"
+height = 300
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-inception-traffic"
+x = 0
+xPct = 30
+y = 604
+width = "70%"
+height = 300
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+y = 920
+width = "60%"
+height = 260
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+xPct = 60
+y = 920
+width = "40%"
+height = 260
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1196
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+y = 1380
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1564
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-inception-states"
+ref = "widget:inception-states"
+title = "Open threads"
+
+[[layouts.dashboard.instances]]
+id = "inst-inception-leases"
+ref = "widget:inception-leases"
+title = "Dreamers"
+
+[[layouts.dashboard.instances]]
+id = "inst-inception-cpu"
+ref = "widget:inception-cpu"
+title = "Depth of thought"
+
+[[layouts.dashboard.instances]]
+id = "inst-inception-mem"
+ref = "widget:inception-mem"
+title = "Held in mind"
+
+[[layouts.dashboard.instances]]
+id = "inst-inception-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Passing time"
+
+[[widgets]]
+id = "inception-states"
+type = "config"
+title = "Open threads"
+description = "Connections"
+refreshInterval = 30
+dataSource = "state-table-size"
+displayType = "stat-card"
+
+[widgets.fieldMapping]
+value = "count"
+
+[[widgets]]
+id = "inception-leases"
+type = "config"
+title = "Dreamers"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[widgets]]
+id = "inception-cpu"
+type = "config"
+title = "Depth of thought"
+description = "CPU"
+refreshInterval = 30
+dataSource = "system-cpu"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#a3be8c"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ebcb8b"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#bf616a"
+label = "Full"
+
+[[widgets]]
+id = "inception-mem"
+type = "config"
+title = "Held in mind"
+description = "Memory"
+refreshInterval = 30
+dataSource = "system-memory"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#a3be8c"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ebcb8b"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#bf616a"
+label = "Full"
+
+[[customShapes]]
+id = "inception"
+name = "Nested step"
+
+[customShapes.corners.topLeft]
+style = "step"
+size = 24
+
+[customShapes.corners.bottomRight]
+style = "step"
+size = 24
+
+[customShapes.corners.topRight]
+style = "square"
+size = 0
+
+[customShapes.corners.bottomLeft]
+style = "square"
+size = 0
+
+[[scenes]]
+id = "inception"
+name = "Folded City"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#1d232f", "#3b4252", "#6b7a94" ]
+angle = 180
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "skyline"
+color = "#232936"
+opacity = 0.6
+scale = 2.2
+speed = 0
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "floor"
+color = "#88c0d0"
+opacity = 0.18
+scale = 1.4
+speed = 0.3
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "skyline"
+color = "#161a22"
+opacity = 0.95
+scale = 1
+speed = 0
+
+[[scenes.layers]]
+type = "particles"
+kind = "rain"
+color = "#b8cde0"
+density = 14
+size = 1
+speed = 0.5
+opacity = 0.35
+
+[theme]
+scheme = "nord"
+mode = "dark"
+
+[preferences.layout]
+preset = "relaxed"
+density = "comfortable"
+fontScale = 1
+navPosition = "left"
+fontFamily = "inter"
+panelShape = "custom:inception"
+backdrop = "custom:inception"
+
+[preferences.layout.panelDefaults]
+borderRadius = 0
+shadowDepth = 8
+opacity = 0.9
+
+[preferences.login]
+scene = "custom:inception"
+title = "Which layer is this?"
+subtitle = "Check your footing, then sign in to the level below."
+buttonLabel = "Go deeper"
+
+[preferences.brand]
+name = "Folded City"
+
+[preferences.menu.customLabels]
+dashboard = "Surface"
+firewall = "Perimeter"
+interfaces = "Doorways"
+services = "Machinery"
+vpn = "Passages"
+monitoring = "Observation"
+nat = "Mirrors"
+settings = "Foundations"

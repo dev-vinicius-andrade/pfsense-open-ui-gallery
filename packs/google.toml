@@ -1,0 +1,282 @@
+# Unofficial fan theme. Not affiliated with or endorsed by the owners of the name.
+# Original artwork only.
+
+[pack]
+formatVersion = 1
+name = "Google (fan theme)"
+author = "dev-vinicius-andrade"
+description = "Bright white, flat cards and friendly spots of blue, red, yellow and green. Unofficial fan theme inspired by Google design; not affiliated with or endorsed by its owners. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1226
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "inst-google-states"
+x = 0
+y = 0
+width = "25%"
+height = 190
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-google-leases"
+x = 0
+xPct = 25
+y = 0
+width = "25%"
+height = 190
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-google-rules"
+x = 0
+xPct = 50
+y = 0
+width = "25%"
+height = 190
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-google-vpn"
+x = 0
+xPct = 75
+y = 0
+width = "25%"
+height = 190
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+y = 206
+width = "100%"
+height = 96
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-google-traffic"
+x = 0
+y = 318
+width = "65%"
+height = 360
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+xPct = 65
+y = 318
+width = "35%"
+height = 360
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+chartType = "linear"
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+y = 694
+width = "50%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+xPct = 50
+y = 694
+width = "50%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+y = 1010
+width = "100%"
+height = 200
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1226
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1410
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-google-states"
+ref = "widget:google-states"
+title = "Connections"
+
+[[layouts.dashboard.instances]]
+id = "inst-google-leases"
+ref = "widget:google-leases"
+title = "Devices"
+
+[[layouts.dashboard.instances]]
+id = "inst-google-rules"
+ref = "widget:google-rules"
+title = "Rules"
+
+[[layouts.dashboard.instances]]
+id = "inst-google-vpn"
+ref = "widget:google-vpn"
+title = "VPN servers"
+
+[[layouts.dashboard.instances]]
+id = "inst-google-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Insights"
+
+[[widgets]]
+id = "google-states"
+type = "config"
+title = "Connections"
+description = "Connections"
+refreshInterval = 30
+dataSource = "state-table-size"
+displayType = "stat-card"
+
+[widgets.fieldMapping]
+value = "count"
+
+[[widgets]]
+id = "google-leases"
+type = "config"
+title = "Devices"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[widgets]]
+id = "google-rules"
+type = "config"
+title = "Rules"
+description = "Rules"
+refreshInterval = 30
+dataSource = "firewall-rules-count"
+displayType = "stat-card"
+
+[[widgets]]
+id = "google-vpn"
+type = "config"
+title = "VPN servers"
+description = "VPN servers"
+refreshInterval = 30
+dataSource = "openvpn-status"
+displayType = "stat-card"
+
+[[scenes]]
+id = "google"
+name = "Bright Desk"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#ffffff", "#f1f4f9" ]
+angle = 180
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#4285f4", "#ffffff" ]
+x = 6
+y = 10
+opacity = 0.3
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#ea4335", "#ffffff" ]
+x = 94
+y = 14
+opacity = 0.25
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#fbbc05", "#ffffff" ]
+x = 10
+y = 92
+opacity = 0.3
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#34a853", "#ffffff" ]
+x = 92
+y = 90
+opacity = 0.28
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "dots"
+color = "#c3ccda"
+opacity = 0.35
+scale = 1.4
+speed = 0
+
+[theme]
+scheme = "default-teal"
+mode = "light"
+
+[preferences.layout]
+preset = "relaxed"
+density = "comfortable"
+fontScale = 1
+navPosition = "left"
+fontFamily = "space-grotesk"
+panelShape = "pill"
+backdrop = "custom:google"
+
+[preferences.layout.panelDefaults]
+borderRadius = 16
+shadowDepth = 3
+opacity = 0.95
+
+[preferences.login]
+scene = "custom:google"
+title = "Hello"
+subtitle = "Sign in to your pfSense firewall."
+buttonLabel = "Next"
+
+[preferences.brand]
+name = "Bright Desk"
+
+[preferences.menu.customLabels]
+dashboard = "Home"
+firewall = "Protection"
+interfaces = "Connections"
+services = "Services"
+vpn = "Private access"
+monitoring = "Insights"
+nat = "Forwarding"
+settings = "Settings"

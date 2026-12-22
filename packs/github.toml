@@ -1,0 +1,317 @@
+# Unofficial fan theme. Not affiliated with or endorsed by the owners of the name.
+# Original artwork only.
+
+[pack]
+formatVersion = 1
+name = "GitHub (fan theme)"
+author = "dev-vinicius-andrade"
+description = "Dim night blue-black, tidy bordered boxes and a late-night commit feel. Unofficial fan theme inspired by GitHub dark; not affiliated with or endorsed by its owners. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1446
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "inst-github-traffic"
+x = 0
+y = 0
+width = "100%"
+height = 300
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-github-rules"
+x = 0
+y = 316
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-github-states"
+x = 0
+xPct = 25
+y = 316
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-github-leases"
+x = 0
+xPct = 50
+y = 316
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-github-cpu"
+x = 0
+xPct = 75
+y = 316
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+y = 582
+width = "60%"
+height = 360
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+chartType = "linear"
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+xPct = 60
+y = 582
+width = "40%"
+height = 360
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+y = 958
+width = "50%"
+height = 280
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+xPct = 50
+y = 958
+width = "50%"
+height = 280
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1254
+width = "100%"
+height = 176
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+y = 1446
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1630
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-github-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Activity graph"
+
+[[layouts.dashboard.instances]]
+id = "inst-github-rules"
+ref = "widget:github-rules"
+title = "Rules"
+
+[[layouts.dashboard.instances]]
+id = "inst-github-states"
+ref = "widget:github-states"
+title = "Open connections"
+
+[[layouts.dashboard.instances]]
+id = "inst-github-leases"
+ref = "widget:github-leases"
+title = "Contributors"
+
+[[layouts.dashboard.instances]]
+id = "inst-github-cpu"
+ref = "widget:github-cpu"
+title = "Runner load"
+
+[layouts."custom:github-log"]
+pageId = "custom:github-log"
+version = 2
+canvasWidth = 1920
+canvasHeight = 636
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 1
+
+[[layouts."custom:github-log".panels]]
+id = "inst-github-logs"
+x = 0
+y = 0
+width = "100%"
+height = 620
+visible = true
+
+[[layouts."custom:github-log".instances]]
+id = "inst-github-logs"
+ref = "monitoring:live-logs"
+title = "History"
+
+[[customPages]]
+id = "github-log"
+title = "History"
+icon = "Dashboard"
+slug = "github-log"
+
+[[widgets]]
+id = "github-rules"
+type = "config"
+title = "Rules"
+description = "Rules"
+refreshInterval = 30
+dataSource = "firewall-rules-count"
+displayType = "stat-card"
+
+[[widgets]]
+id = "github-states"
+type = "config"
+title = "Open connections"
+description = "Connections"
+refreshInterval = 30
+dataSource = "state-table-size"
+displayType = "stat-card"
+
+[widgets.fieldMapping]
+value = "count"
+
+[[widgets]]
+id = "github-leases"
+type = "config"
+title = "Contributors"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[widgets]]
+id = "github-cpu"
+type = "config"
+title = "Runner load"
+description = "CPU"
+refreshInterval = 30
+dataSource = "system-cpu"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#3fb950"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#d29922"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#f85149"
+label = "Full"
+
+[[scenes]]
+id = "github"
+name = "Night Commit"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#0d1117", "#0a0d12" ]
+angle = 180
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "grid"
+color = "#21262d"
+opacity = 0.6
+scale = 1
+speed = 0
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#1f6feb", "#0d1117" ]
+x = 82
+y = 6
+opacity = 0.22
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#238636", "#0d1117" ]
+x = 10
+y = 94
+opacity = 0.2
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "dots"
+color = "#3fb950"
+opacity = 0.14
+scale = 1.6
+speed = 0
+
+[theme]
+scheme = "github-dark"
+mode = "dark"
+
+[preferences.layout]
+preset = "enterprise"
+density = "compact"
+fontScale = 1
+navPosition = "top"
+fontFamily = "fira-code"
+panelShape = "tab"
+backdrop = "custom:github"
+
+[preferences.layout.panelDefaults]
+borderRadius = 6
+shadowDepth = 0
+opacity = 0.96
+
+[preferences.login]
+scene = "custom:github"
+title = "Back to work"
+subtitle = "Sign in to your pfSense firewall."
+buttonLabel = "Sign in"
+
+[preferences.brand]
+name = "Night Commit"
+
+[preferences.menu.customLabels]
+dashboard = "Overview"
+firewall = "Checks"
+interfaces = "Branches"
+services = "Actions"
+vpn = "Tunnels"
+monitoring = "Insights"
+nat = "Forks"
+settings = "Settings"

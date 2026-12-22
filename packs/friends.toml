@@ -1,0 +1,311 @@
+# Unofficial fan theme. Not affiliated with or endorsed by the owners of the name.
+# Original artwork only.
+
+[pack]
+formatVersion = 1
+name = "Friends (fan theme)"
+author = "dev-vinicius-andrade"
+description = "Purple walls, warm lamps and a relaxed coffee-table layout. Unofficial fan theme inspired by Friends; not affiliated with or endorsed by its owners. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1234
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "inst-friends-leases"
+x = 0
+y = 0
+width = "34%"
+height = 220
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-friends-rules"
+x = 0
+xPct = 34
+y = 0
+width = "33%"
+height = 220
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-friends-states"
+x = 0
+xPct = 67
+y = 0
+width = "33%"
+height = 220
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-friends-traffic"
+x = 0
+y = 236
+width = "60%"
+height = 380
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+xPct = 60
+y = 236
+width = "40%"
+height = 380
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+y = 632
+width = "50%"
+height = 320
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+xPct = 50
+y = 632
+width = "50%"
+height = 320
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+y = 968
+width = "70%"
+height = 200
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-friends-cpu"
+x = 0
+xPct = 70
+y = 968
+width = "30%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1234
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+y = 1418
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1602
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-friends-leases"
+ref = "widget:friends-leases"
+title = "Who is home"
+
+[[layouts.dashboard.instances]]
+id = "inst-friends-rules"
+ref = "widget:friends-rules"
+title = "House rules"
+
+[[layouts.dashboard.instances]]
+id = "inst-friends-states"
+ref = "widget:friends-states"
+title = "Conversations"
+
+[[layouts.dashboard.instances]]
+id = "inst-friends-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Chatter"
+
+[[layouts.dashboard.instances]]
+id = "inst-friends-cpu"
+ref = "widget:friends-cpu"
+title = "Oven heat"
+
+[[widgets]]
+id = "friends-leases"
+type = "config"
+title = "Who is home"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[widgets]]
+id = "friends-rules"
+type = "config"
+title = "House rules"
+description = "Rules"
+refreshInterval = 30
+dataSource = "firewall-rules-count"
+displayType = "stat-card"
+
+[[widgets]]
+id = "friends-states"
+type = "config"
+title = "Conversations"
+description = "Connections"
+refreshInterval = 30
+dataSource = "state-table-size"
+displayType = "stat-card"
+
+[widgets.fieldMapping]
+value = "count"
+
+[[widgets]]
+id = "friends-cpu"
+type = "config"
+title = "Oven heat"
+description = "CPU"
+refreshInterval = 30
+dataSource = "system-cpu"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#2e7d4f"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#e0a43a"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#d9534f"
+label = "Full"
+
+[[customShapes]]
+id = "friends"
+name = "Sofa cushion"
+
+[customShapes.corners.topLeft]
+style = "round"
+size = 28
+
+[customShapes.corners.topRight]
+style = "round"
+size = 28
+
+[customShapes.corners.bottomRight]
+style = "round"
+size = 28
+
+[customShapes.corners.bottomLeft]
+style = "round"
+size = 28
+
+[customShapes.edges.top]
+style = "bump"
+depth = 8
+width = 220
+
+[[scenes]]
+id = "friends"
+name = "The Flat"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#3b2366", "#6b3fa0", "#8d5bb8" ]
+angle = 180
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#ffd166", "#3b2366" ]
+x = 16
+y = 24
+opacity = 0.45
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#ffd166", "#3b2366" ]
+x = 86
+y = 30
+opacity = 0.35
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "diamonds"
+color = "#e9d5ff"
+opacity = 0.12
+scale = 1.4
+speed = 0
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "hills"
+color = "#241540"
+opacity = 0.7
+scale = 1
+speed = 0
+
+[theme]
+scheme = "door"
+mode = "auto"
+
+[preferences.layout]
+preset = "relaxed"
+density = "comfortable"
+fontScale = 1
+navPosition = "bottom"
+fontFamily = "rounded"
+panelShape = "custom:friends"
+backdrop = "custom:friends"
+
+[preferences.layout.panelDefaults]
+borderRadius = 24
+shadowDepth = 3
+opacity = 0.93
+
+[preferences.login]
+scene = "custom:friends"
+title = "The kettle is on"
+subtitle = "Somebody saved you a seat. Sign in and join them."
+buttonLabel = "Walk in"
+
+[preferences.brand]
+name = "The Flat"
+
+[preferences.menu.customLabels]
+dashboard = "Sofa"
+firewall = "Front door"
+interfaces = "Rooms"
+services = "Kitchen"
+vpn = "Balcony"
+monitoring = "Window"
+nat = "Mail slot"
+settings = "Fuse box"

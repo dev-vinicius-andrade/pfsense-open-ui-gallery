@@ -1,0 +1,278 @@
+# Unofficial fan theme. Not affiliated with or endorsed by the owners of the name.
+# Original artwork only.
+
+[pack]
+formatVersion = 1
+name = "Spotify (fan theme)"
+author = "dev-vinicius-andrade"
+description = "Flat black with a vivid green, big tiles and a player-style bottom bar. Unofficial fan theme inspired by Spotify; not affiliated with or endorsed by its owners. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1234
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "inst-spotify-traffic"
+x = 0
+y = 0
+width = "100%"
+height = 380
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-spotify-states"
+x = 0
+y = 396
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-spotify-leases"
+x = 0
+xPct = 25
+y = 396
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-spotify-rules"
+x = 0
+xPct = 50
+y = 396
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-spotify-cpu"
+x = 0
+xPct = 75
+y = 396
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+y = 662
+width = "50%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+xPct = 50
+y = 662
+width = "50%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+y = 978
+width = "60%"
+height = 240
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+xPct = 60
+y = 978
+width = "40%"
+height = 240
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1234
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+y = 1418
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1602
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-spotify-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Now playing"
+
+[[layouts.dashboard.instances]]
+id = "inst-spotify-states"
+ref = "widget:spotify-states"
+title = "Streams"
+
+[[layouts.dashboard.instances]]
+id = "inst-spotify-leases"
+ref = "widget:spotify-leases"
+title = "Listeners"
+
+[[layouts.dashboard.instances]]
+id = "inst-spotify-rules"
+ref = "widget:spotify-rules"
+title = "Playlist rules"
+
+[[layouts.dashboard.instances]]
+id = "inst-spotify-cpu"
+ref = "widget:spotify-cpu"
+title = "Tempo"
+
+[[widgets]]
+id = "spotify-states"
+type = "config"
+title = "Streams"
+description = "Connections"
+refreshInterval = 30
+dataSource = "state-table-size"
+displayType = "stat-card"
+
+[widgets.fieldMapping]
+value = "count"
+
+[[widgets]]
+id = "spotify-leases"
+type = "config"
+title = "Listeners"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[widgets]]
+id = "spotify-rules"
+type = "config"
+title = "Playlist rules"
+description = "Rules"
+refreshInterval = 30
+dataSource = "firewall-rules-count"
+displayType = "stat-card"
+
+[[widgets]]
+id = "spotify-cpu"
+type = "config"
+title = "Tempo"
+description = "CPU"
+refreshInterval = 30
+dataSource = "system-cpu"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#39ff7a"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#d7ff39"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#ff5d4a"
+label = "Full"
+
+[[scenes]]
+id = "spotify"
+name = "Late Mix"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#0f3d22", "#0a0f0a", "#050505" ]
+angle = 180
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#1ed760", "#050505" ]
+x = 12
+y = 8
+opacity = 0.28
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "waves"
+color = "#1ed760"
+opacity = 0.12
+scale = 2.2
+speed = 0.8
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "waves"
+color = "#1ed760"
+opacity = 0.08
+scale = 1.2
+speed = 1.4
+
+[theme]
+scheme = "phosphor"
+mode = "dark"
+
+[preferences.layout]
+preset = "relaxed"
+density = "comfortable"
+fontScale = 1
+navPosition = "bottom"
+fontFamily = "inter"
+panelShape = "rounded"
+backdrop = "custom:spotify"
+
+[preferences.layout.panelDefaults]
+borderRadius = 12
+shadowDepth = 0
+opacity = 0.95
+
+[preferences.login]
+scene = "custom:spotify"
+title = "Press play"
+subtitle = "Sign in to your pfSense firewall."
+buttonLabel = "Play"
+
+[preferences.brand]
+name = "Late Mix"
+
+[preferences.menu.customLabels]
+dashboard = "Home"
+firewall = "Blocked"
+interfaces = "Channels"
+services = "Library"
+vpn = "Private mode"
+monitoring = "Now playing"
+nat = "Queue"
+settings = "Settings"

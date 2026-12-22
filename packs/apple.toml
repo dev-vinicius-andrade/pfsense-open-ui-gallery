@@ -1,0 +1,296 @@
+# Unofficial fan theme. Not affiliated with or endorsed by the owners of the name.
+# Original artwork only.
+
+[pack]
+formatVersion = 1
+name = "Apple (fan theme)"
+author = "dev-vinicius-andrade"
+description = "Soft light, generous space, large round cards and a floating dock. Unofficial fan theme inspired by Apple design; not affiliated with or endorsed by its owners. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1286
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+y = 0
+width = "100%"
+height = 96
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-apple-cpu"
+x = 0
+y = 112
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-apple-mem"
+x = 0
+xPct = 25
+y = 112
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-apple-disk"
+x = 0
+xPct = 50
+y = 112
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-apple-leases"
+x = 0
+xPct = 75
+y = 112
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-apple-traffic"
+x = 0
+y = 378
+width = "100%"
+height = 340
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+y = 734
+width = "50%"
+height = 260
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+xPct = 50
+y = 734
+width = "50%"
+height = 260
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+y = 1010
+width = "100%"
+height = 260
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1286
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+y = 1470
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1654
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-apple-cpu"
+ref = "widget:apple-cpu"
+title = "Processor"
+
+[[layouts.dashboard.instances]]
+id = "inst-apple-mem"
+ref = "widget:apple-mem"
+title = "Memory"
+
+[[layouts.dashboard.instances]]
+id = "inst-apple-disk"
+ref = "widget:apple-disk"
+title = "Storage"
+
+[[layouts.dashboard.instances]]
+id = "inst-apple-leases"
+ref = "widget:apple-leases"
+title = "Devices"
+
+[[layouts.dashboard.instances]]
+id = "inst-apple-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Activity"
+
+[[widgets]]
+id = "apple-cpu"
+type = "config"
+title = "Processor"
+description = "CPU"
+refreshInterval = 30
+dataSource = "system-cpu"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#2e7d32"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ffa000"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#d32f2f"
+label = "Full"
+
+[[widgets]]
+id = "apple-mem"
+type = "config"
+title = "Memory"
+description = "Memory"
+refreshInterval = 30
+dataSource = "system-memory"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#2e7d32"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ffa000"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#d32f2f"
+label = "Full"
+
+[[widgets]]
+id = "apple-disk"
+type = "config"
+title = "Storage"
+description = "Disk"
+refreshInterval = 30
+dataSource = "system-disk"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#2e7d32"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ffa000"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#d32f2f"
+label = "Full"
+
+[[widgets]]
+id = "apple-leases"
+type = "config"
+title = "Devices"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[scenes]]
+id = "apple"
+name = "Clear Glass"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#f5f5f7", "#e8e8ed", "#dcdce3" ]
+angle = 160
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#bcd7ff", "#f5f5f7" ]
+x = 20
+y = 15
+opacity = 0.55
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#f3c8ea", "#f5f5f7" ]
+x = 85
+y = 80
+opacity = 0.45
+
+[theme]
+scheme = "default-teal"
+mode = "light"
+
+[preferences.layout]
+preset = "relaxed"
+density = "comfortable"
+fontScale = 1
+navPosition = "bottom"
+fontFamily = "inter"
+panelShape = "rounded"
+backdrop = "custom:apple"
+
+[preferences.layout.panelDefaults]
+borderRadius = 20
+shadowDepth = 2
+opacity = 0.9
+
+[preferences.login]
+scene = "custom:apple"
+title = "Welcome"
+subtitle = "Sign in to your pfSense firewall."
+buttonLabel = "Continue"
+
+[preferences.brand]
+name = "Clear Glass"
+
+[preferences.menu.customLabels]
+dashboard = "Overview"
+firewall = "Firewall"
+interfaces = "Network"
+services = "Services"
+vpn = "VPN"
+monitoring = "Activity"
+nat = "NAT"
+settings = "Preferences"

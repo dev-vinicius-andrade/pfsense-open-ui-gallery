@@ -1,0 +1,292 @@
+[pack]
+formatVersion = 1
+name = "Neon Cabinet"
+author = "dev-vinicius-andrade"
+description = "An 80s arcade: neon grid floor, pink and mint on deep violet. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1326
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "inst-neon-cabinet-states"
+x = 0
+y = 0
+width = "34%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-neon-cabinet-cpu"
+x = 0
+xPct = 34
+y = 0
+width = "33%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-neon-cabinet-mem"
+x = 0
+xPct = 67
+y = 0
+width = "33%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-neon-cabinet-traffic"
+x = 0
+y = 266
+width = "100%"
+height = 320
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-neon-cabinet-leases"
+x = 0
+y = 602
+width = "30%"
+height = 300
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+xPct = 30
+y = 602
+width = "70%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+y = 918
+width = "50%"
+height = 280
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+xPct = 50
+y = 918
+width = "50%"
+height = 280
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+y = 1214
+width = "100%"
+height = 96
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1326
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+y = 1510
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1694
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-neon-cabinet-states"
+ref = "widget:neon-cabinet-states"
+title = "Score"
+
+[[layouts.dashboard.instances]]
+id = "inst-neon-cabinet-cpu"
+ref = "widget:neon-cabinet-cpu"
+title = "Turbo"
+
+[[layouts.dashboard.instances]]
+id = "inst-neon-cabinet-mem"
+ref = "widget:neon-cabinet-mem"
+title = "Extra lives"
+
+[[layouts.dashboard.instances]]
+id = "inst-neon-cabinet-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Attract mode"
+
+[[layouts.dashboard.instances]]
+id = "inst-neon-cabinet-leases"
+ref = "widget:neon-cabinet-leases"
+title = "Players"
+
+[[widgets]]
+id = "neon-cabinet-states"
+type = "config"
+title = "Score"
+description = "Connections"
+refreshInterval = 30
+dataSource = "state-table-size"
+displayType = "stat-card"
+
+[widgets.fieldMapping]
+value = "count"
+
+[[widgets]]
+id = "neon-cabinet-cpu"
+type = "config"
+title = "Turbo"
+description = "CPU"
+refreshInterval = 30
+dataSource = "system-cpu"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#5cf2a6"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ffd84f"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#ff4fd8"
+label = "Full"
+
+[[widgets]]
+id = "neon-cabinet-mem"
+type = "config"
+title = "Extra lives"
+description = "Memory"
+refreshInterval = 30
+dataSource = "system-memory"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#5cf2a6"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ffd84f"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#ff4fd8"
+label = "Full"
+
+[[widgets]]
+id = "neon-cabinet-leases"
+type = "config"
+title = "Players"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[scenes]]
+id = "neon-cabinet"
+name = "Neon Cabinet"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#120a24", "#2a0f4a", "#ff4fd8" ]
+angle = 180
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#ffd84f", "#120a24" ]
+x = 50
+y = 68
+opacity = 0.55
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "floor"
+color = "#5cf2a6"
+opacity = 0.55
+scale = 1.2
+speed = 1
+
+[[scenes.layers]]
+type = "particles"
+kind = "stars"
+color = "#ffffff"
+density = 24
+size = 1
+speed = 0.5
+opacity = 0.7
+
+[theme]
+scheme = "synthwave"
+mode = "dark"
+
+[preferences.layout]
+preset = "relaxed"
+density = "comfortable"
+fontScale = 1
+navPosition = "top"
+fontFamily = "space-grotesk"
+panelShape = "octagon"
+backdrop = "custom:neon-cabinet"
+
+[preferences.layout.panelDefaults]
+borderRadius = 4
+shadowDepth = 8
+opacity = 0.9
+
+[preferences.login]
+scene = "custom:neon-cabinet"
+title = "Insert coin"
+subtitle = "One credit left. Enter your initials to play."
+buttonLabel = "Start game"
+usernameLabel = "Player"
+passwordLabel = "Secret code"
+
+[preferences.brand]
+name = "Neon Cabinet"
+
+[preferences.menu.customLabels]
+dashboard = "High scores"
+firewall = "Force field"
+interfaces = "Joysticks"
+services = "Power-ups"
+vpn = "Warp pipes"
+monitoring = "Attract mode"
+nat = "Bonus stage"
+settings = "Service door"
