@@ -1,0 +1,326 @@
+# Unofficial fan theme. Not affiliated with or endorsed by the owners of the name.
+# Original artwork only.
+
+[pack]
+formatVersion = 1
+name = "The Matrix (fan theme)"
+author = "dev-vinicius-andrade"
+description = "Green rain over circuitry on black, monospace everywhere. Unofficial fan theme inspired by The Matrix; not affiliated with or endorsed by its owners. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1334
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+y = 0
+width = "100%"
+height = 360
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+chartType = "linear"
+
+[[layouts.dashboard.panels]]
+id = "inst-matrix-states"
+x = 0
+y = 376
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-matrix-rules"
+x = 0
+xPct = 25
+y = 376
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-matrix-cpu"
+x = 0
+xPct = 50
+y = 376
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-matrix-mem"
+x = 0
+xPct = 75
+y = 376
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-matrix-traffic"
+x = 0
+y = 642
+width = "50%"
+height = 360
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+xPct = 50
+y = 642
+width = "50%"
+height = 360
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+y = 1018
+width = "65%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+xPct = 65
+y = 1018
+width = "35%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+y = 1334
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1518
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1702
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-matrix-states"
+ref = "widget:matrix-states"
+title = "Live threads"
+
+[[layouts.dashboard.instances]]
+id = "inst-matrix-rules"
+ref = "widget:matrix-rules"
+title = "Loaded rules"
+
+[[layouts.dashboard.instances]]
+id = "inst-matrix-cpu"
+ref = "widget:matrix-cpu"
+title = "Core load"
+
+[[layouts.dashboard.instances]]
+id = "inst-matrix-mem"
+ref = "widget:matrix-mem"
+title = "Buffer"
+
+[[layouts.dashboard.instances]]
+id = "inst-matrix-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Signal"
+
+[layouts."custom:matrix-log"]
+pageId = "custom:matrix-log"
+version = 2
+canvasWidth = 1920
+canvasHeight = 636
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 1
+
+[[layouts."custom:matrix-log".panels]]
+id = "inst-matrix-logs"
+x = 0
+y = 0
+width = "100%"
+height = 620
+visible = true
+
+[[layouts."custom:matrix-log".instances]]
+id = "inst-matrix-logs"
+ref = "monitoring:live-logs"
+title = "Trace"
+
+[[customPages]]
+id = "matrix-log"
+title = "Trace"
+icon = "Dashboard"
+slug = "matrix-log"
+
+[[widgets]]
+id = "matrix-states"
+type = "config"
+title = "Live threads"
+description = "Connections"
+refreshInterval = 30
+dataSource = "state-table-size"
+displayType = "stat-card"
+
+[widgets.fieldMapping]
+value = "count"
+
+[[widgets]]
+id = "matrix-rules"
+type = "config"
+title = "Loaded rules"
+description = "Rules"
+refreshInterval = 30
+dataSource = "firewall-rules-count"
+displayType = "stat-card"
+
+[[widgets]]
+id = "matrix-cpu"
+type = "config"
+title = "Core load"
+description = "CPU"
+refreshInterval = 30
+dataSource = "system-cpu"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#39ff7a"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#d7ff39"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#ff5d4a"
+label = "Full"
+
+[[widgets]]
+id = "matrix-mem"
+type = "config"
+title = "Buffer"
+description = "Memory"
+refreshInterval = 30
+dataSource = "system-memory"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#39ff7a"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#d7ff39"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#ff5d4a"
+label = "Full"
+
+[[scenes]]
+id = "matrix"
+name = "Green Cascade"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#000000", "#021205" ]
+angle = 180
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "circuit"
+color = "#0f5c2a"
+opacity = 0.3
+scale = 1.2
+speed = 0
+
+[[scenes.layers]]
+type = "particles"
+kind = "rain"
+color = "#39ff7a"
+density = 60
+size = 1.6
+speed = 1.4
+opacity = 0.8
+
+[[scenes.layers]]
+type = "particles"
+kind = "rain"
+color = "#b6ffcf"
+density = 18
+size = 0.9
+speed = 2.2
+opacity = 0.5
+
+[theme]
+scheme = "phosphor"
+mode = "dark"
+
+[preferences.layout]
+preset = "enterprise"
+density = "compact"
+fontScale = 1
+navPosition = "left"
+fontFamily = "hack"
+panelShape = "bracket"
+backdrop = "custom:matrix"
+
+[preferences.layout.panelDefaults]
+borderRadius = 0
+shadowDepth = 0
+opacity = 0.88
+
+[preferences.login]
+scene = "custom:matrix"
+title = "Wake the console"
+subtitle = "The signal is waiting. Identify yourself."
+buttonLabel = "Connect"
+
+[preferences.brand]
+name = "Green Cascade"
+
+[preferences.menu.customLabels]
+dashboard = "Console"
+firewall = "Filters"
+interfaces = "Ports"
+services = "Daemons"
+vpn = "Tunnels"
+monitoring = "Trace"
+nat = "Redirects"
+settings = "Kernel"

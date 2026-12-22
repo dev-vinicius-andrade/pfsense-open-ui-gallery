@@ -1,0 +1,378 @@
+# Unofficial fan theme. Not affiliated with or endorsed by the owners of the name.
+# Original artwork only.
+
+[pack]
+formatVersion = 1
+name = "Silo (fan theme)"
+author = "dev-vinicius-andrade"
+description = "Rusted steel, dim amber lamps and drifting dust deep underground. Unofficial fan theme inspired by Silo; not affiliated with or endorsed by its owners. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1330
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "inst-silo-cpu"
+x = 0
+y = 0
+width = "28%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-silo-mem"
+x = 0
+y = 266
+width = "28%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-silo-disk"
+x = 0
+y = 532
+width = "28%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-silo-leases"
+x = 0
+y = 798
+width = "28%"
+height = 200
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+xPct = 28
+y = 0
+width = "72%"
+height = 96
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-silo-traffic"
+x = 0
+xPct = 28
+y = 112
+width = "72%"
+height = 380
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+xPct = 28
+y = 508
+width = "72%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+chartType = "linear"
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+xPct = 28
+y = 824
+width = "72%"
+height = 132
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+y = 1014
+width = "60%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+xPct = 60
+y = 1014
+width = "40%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1330
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1514
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-silo-cpu"
+ref = "widget:silo-cpu"
+title = "Generator"
+
+[[layouts.dashboard.instances]]
+id = "inst-silo-mem"
+ref = "widget:silo-mem"
+title = "Air reserve"
+
+[[layouts.dashboard.instances]]
+id = "inst-silo-disk"
+ref = "widget:silo-disk"
+title = "Stores"
+
+[[layouts.dashboard.instances]]
+id = "inst-silo-leases"
+ref = "widget:silo-leases"
+title = "Residents"
+
+[[layouts.dashboard.instances]]
+id = "inst-silo-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Shaft traffic"
+
+[layouts."custom:silo-log"]
+pageId = "custom:silo-log"
+version = 2
+canvasWidth = 1920
+canvasHeight = 636
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 1
+
+[[layouts."custom:silo-log".panels]]
+id = "inst-silo-logs"
+x = 0
+y = 0
+width = "100%"
+height = 620
+visible = true
+
+[[layouts."custom:silo-log".instances]]
+id = "inst-silo-logs"
+ref = "monitoring:live-logs"
+title = "Level reports"
+
+[[customPages]]
+id = "silo-log"
+title = "Level reports"
+icon = "Dashboard"
+slug = "silo-log"
+
+[[widgets]]
+id = "silo-cpu"
+type = "config"
+title = "Generator"
+description = "CPU"
+refreshInterval = 30
+dataSource = "system-cpu"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#8fbf6a"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ffb000"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#e5604d"
+label = "Full"
+
+[[widgets]]
+id = "silo-mem"
+type = "config"
+title = "Air reserve"
+description = "Memory"
+refreshInterval = 30
+dataSource = "system-memory"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#8fbf6a"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ffb000"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#e5604d"
+label = "Full"
+
+[[widgets]]
+id = "silo-disk"
+type = "config"
+title = "Stores"
+description = "Disk"
+refreshInterval = 30
+dataSource = "system-disk"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#8fbf6a"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ffb000"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#e5604d"
+label = "Full"
+
+[[widgets]]
+id = "silo-leases"
+type = "config"
+title = "Residents"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[customShapes]]
+id = "silo"
+name = "Hatch"
+
+[customShapes.corners.topLeft]
+style = "cut"
+size = 14
+
+[customShapes.corners.topRight]
+style = "cut"
+size = 14
+
+[customShapes.corners.bottomRight]
+style = "cut"
+size = 14
+
+[customShapes.corners.bottomLeft]
+style = "cut"
+size = 14
+
+[customShapes.edges.left]
+style = "bite"
+depth = 6
+width = 24
+count = 3
+
+[customShapes.edges.right]
+style = "bite"
+depth = 6
+width = 24
+count = 3
+
+[[scenes]]
+id = "silo"
+name = "Deep Shaft"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#1a1510", "#0e0c0a", "#060504" ]
+angle = 180
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#c9772f", "#060504" ]
+x = 50
+y = 4
+opacity = 0.4
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "grid"
+color = "#4a3b2a"
+opacity = 0.35
+scale = 2.4
+speed = 0
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "diagonal"
+color = "#8a5a2b"
+opacity = 0.08
+scale = 1
+speed = 0
+
+[[scenes.layers]]
+type = "particles"
+kind = "embers"
+color = "#d9a566"
+density = 14
+size = 0.7
+speed = 0.3
+opacity = 0.5
+
+[theme]
+scheme = "amber"
+mode = "dark"
+
+[preferences.layout]
+preset = "enterprise"
+density = "compact"
+fontScale = 1
+navPosition = "left"
+fontFamily = "jetbrains-mono"
+panelShape = "custom:silo"
+backdrop = "custom:silo"
+
+[preferences.layout.panelDefaults]
+borderRadius = 2
+shadowDepth = 2
+opacity = 0.94
+
+[preferences.login]
+scene = "custom:silo"
+title = "Level access"
+subtitle = "The stairwell is long. Show your badge before going down."
+buttonLabel = "Unseal"
+usernameLabel = "Badge"
+
+[preferences.brand]
+name = "Deep Shaft"
+
+[preferences.menu.customLabels]
+dashboard = "Top level"
+firewall = "Seals"
+interfaces = "Airlocks"
+services = "Mechanical"
+vpn = "Conduits"
+monitoring = "Sensors"
+nat = "Relays"
+settings = "Archive"

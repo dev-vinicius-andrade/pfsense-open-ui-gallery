@@ -7,7 +7,226 @@
       "author": "dev-vinicius-andrade",
       "description": "A clean dashboard layout with system stats and gateway overview.",
       "path": "packs/example-dashboard.toml",
-      "tags": ["dashboard", "monitoring"]
+      "tags": [
+        "dashboard",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "star-wars",
+      "name": "Star Wars (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "Desert dusk under two suns, stars overhead and a bold yellow on black. Unofficial fan theme inspired by Star Wars; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/star-wars.toml",
+      "tags": [
+        "star-wars",
+        "space",
+        "dark"
+      ]
+    },
+    {
+      "id": "pirates-of-the-caribbean",
+      "name": "Pirates of the Caribbean (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "Lantern light on a night sea, warm brass and timber brown. Unofficial fan theme inspired by Pirates of the Caribbean; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/pirates-of-the-caribbean.toml",
+      "tags": [
+        "pirates",
+        "sea",
+        "dark"
+      ]
+    },
+    {
+      "id": "inception",
+      "name": "Inception (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "A city folding into layers of cool slate and steel blue. Unofficial fan theme inspired by Inception; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/inception.toml",
+      "tags": [
+        "inception",
+        "city",
+        "dark"
+      ]
+    },
+    {
+      "id": "friends",
+      "name": "Friends (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "Purple walls, warm lamps and a relaxed coffee-table layout. Unofficial fan theme inspired by Friends; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/friends.toml",
+      "tags": [
+        "friends",
+        "cosy",
+        "sitcom"
+      ]
+    },
+    {
+      "id": "how-i-met-your-mother",
+      "name": "How I Met Your Mother (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "A late evening in a city bar: amber light, a corner table and a long story. Unofficial fan theme inspired by How I Met Your Mother; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/how-i-met-your-mother.toml",
+      "tags": [
+        "himym",
+        "bar",
+        "sitcom"
+      ]
+    },
+    {
+      "id": "matrix",
+      "name": "The Matrix (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "Green rain over circuitry on black, monospace everywhere. Unofficial fan theme inspired by The Matrix; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/matrix.toml",
+      "tags": [
+        "matrix",
+        "terminal",
+        "dark"
+      ]
+    },
+    {
+      "id": "silo",
+      "name": "Silo (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "Rusted steel, dim amber lamps and drifting dust deep underground. Unofficial fan theme inspired by Silo; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/silo.toml",
+      "tags": [
+        "silo",
+        "industrial",
+        "dark"
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "Soft light, generous space, large round cards and a floating dock. Unofficial fan theme inspired by Apple design; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/apple.toml",
+      "tags": [
+        "apple",
+        "minimal",
+        "light"
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "Bright white, flat cards and friendly spots of blue, red, yellow and green. Unofficial fan theme inspired by Google design; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/google.toml",
+      "tags": [
+        "google",
+        "material",
+        "light"
+      ]
+    },
+    {
+      "id": "christmas",
+      "name": "Christmas",
+      "author": "dev-vinicius-andrade",
+      "description": "Snow falling on pine hills, warm lights and a gold-trimmed cabin. Needs 1.11.0 or later.",
+      "path": "packs/christmas.toml",
+      "tags": [
+        "christmas",
+        "holiday",
+        "winter"
+      ]
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "Flat black with a vivid green, big tiles and a player-style bottom bar. Unofficial fan theme inspired by Spotify; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/spotify.toml",
+      "tags": [
+        "spotify",
+        "music",
+        "dark"
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "Warm cream paper, terracotta accents and calm, readable columns. Unofficial fan theme inspired by Anthropic; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/anthropic.toml",
+      "tags": [
+        "anthropic",
+        "paper",
+        "light"
+      ]
+    },
+    {
+      "id": "github",
+      "name": "GitHub (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "Dim night blue-black, tidy bordered boxes and a late-night commit feel. Unofficial fan theme inspired by GitHub dark; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/github.toml",
+      "tags": [
+        "github",
+        "developer",
+        "dark"
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "Azure (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "High-altitude blue, a cloud-console grid and side-by-side resource tiles. Unofficial fan theme inspired by Azure; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/azure.toml",
+      "tags": [
+        "azure",
+        "cloud",
+        "dark"
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft (fan theme)",
+      "author": "dev-vinicius-andrade",
+      "description": "Square tiles, crisp blue on light and a taskbar-style menu at the bottom. Unofficial fan theme inspired by Microsoft Windows; not affiliated with or endorsed by its owners. Needs 1.11.0 or later.",
+      "path": "packs/microsoft.toml",
+      "tags": [
+        "microsoft",
+        "tiles",
+        "light"
+      ]
+    },
+    {
+      "id": "neon-cabinet",
+      "name": "Neon Cabinet",
+      "author": "dev-vinicius-andrade",
+      "description": "An 80s arcade: neon grid floor, pink and mint on deep violet. Needs 1.11.0 or later.",
+      "path": "packs/neon-cabinet.toml",
+      "tags": [
+        "arcade",
+        "retro",
+        "dark"
+      ]
+    },
+    {
+      "id": "abyss-station",
+      "name": "Abyss Station",
+      "author": "dev-vinicius-andrade",
+      "description": "A research station on the sea floor: deep blue, cyan sonar and rising bubbles of light. Needs 1.11.0 or later.",
+      "path": "packs/abyss-station.toml",
+      "tags": [
+        "deep-sea",
+        "ocean",
+        "dark"
+      ]
+    },
+    {
+      "id": "red-dust",
+      "name": "Red Dust",
+      "author": "dev-vinicius-andrade",
+      "description": "A frontier colony under a rust-orange sky, printed like a field manual. Needs 1.11.0 or later.",
+      "path": "packs/red-dust.toml",
+      "tags": [
+        "mars",
+        "colony",
+        "light"
+      ]
     }
   ]
 }

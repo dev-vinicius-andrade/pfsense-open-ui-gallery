@@ -1,0 +1,303 @@
+[pack]
+formatVersion = 1
+name = "Christmas"
+author = "dev-vinicius-andrade"
+description = "Snow falling on pine hills, warm lights and a gold-trimmed cabin. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1050
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "inst-christmas-leases"
+x = 0
+y = 0
+width = "30%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-christmas-cpu"
+x = 0
+xPct = 30
+y = 0
+width = "40%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-christmas-states"
+x = 0
+xPct = 70
+y = 0
+width = "30%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+y = 266
+width = "100%"
+height = 96
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-christmas-traffic"
+x = 0
+y = 378
+width = "55%"
+height = 340
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+xPct = 55
+y = 378
+width = "45%"
+height = 340
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+y = 734
+width = "45%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+xPct = 45
+y = 734
+width = "55%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1050
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+y = 1234
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1418
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-christmas-leases"
+ref = "widget:christmas-leases"
+title = "Guests"
+
+[[layouts.dashboard.instances]]
+id = "inst-christmas-cpu"
+ref = "widget:christmas-cpu"
+title = "Fireplace"
+
+[[layouts.dashboard.instances]]
+id = "inst-christmas-states"
+ref = "widget:christmas-states"
+title = "Cards in the post"
+
+[[layouts.dashboard.instances]]
+id = "inst-christmas-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Sleigh traffic"
+
+[[widgets]]
+id = "christmas-leases"
+type = "config"
+title = "Guests"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[widgets]]
+id = "christmas-cpu"
+type = "config"
+title = "Fireplace"
+description = "CPU"
+refreshInterval = 30
+dataSource = "system-cpu"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#3fae6c"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#e0a43a"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#d62828"
+label = "Full"
+
+[[widgets]]
+id = "christmas-states"
+type = "config"
+title = "Cards in the post"
+description = "Connections"
+refreshInterval = 30
+dataSource = "state-table-size"
+displayType = "stat-card"
+
+[widgets.fieldMapping]
+value = "count"
+
+[[customShapes]]
+id = "christmas"
+name = "Gift tag"
+
+[customShapes.corners.topLeft]
+style = "cut"
+size = 22
+
+[customShapes.corners.topRight]
+style = "cut"
+size = 22
+
+[customShapes.corners.bottomRight]
+style = "round"
+size = 16
+
+[customShapes.corners.bottomLeft]
+style = "round"
+size = 16
+
+[customShapes.edges.top]
+style = "bite"
+depth = 6
+width = 16
+
+[[scenes]]
+id = "christmas"
+name = "Winter Lights"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#07121f", "#0d2a26", "#14422c" ]
+angle = 180
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#d62828", "#07121f" ]
+x = 14
+y = 20
+opacity = 0.45
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#ffd166", "#07121f" ]
+x = 84
+y = 24
+opacity = 0.4
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "hills"
+color = "#0b2a1a"
+opacity = 0.9
+scale = 1.6
+speed = 0
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "hills"
+color = "#e8f1f7"
+opacity = 0.25
+scale = 0.8
+speed = 0
+
+[[scenes.layers]]
+type = "particles"
+kind = "snow"
+color = "#ffffff"
+density = 45
+size = 1.2
+speed = 0.8
+opacity = 0.85
+
+[[scenes.layers]]
+type = "particles"
+kind = "stars"
+color = "#ffd166"
+density = 12
+size = 1.2
+speed = 0.2
+opacity = 0.7
+
+[theme]
+scheme = "booth"
+mode = "dark"
+
+[preferences.layout]
+preset = "relaxed"
+density = "comfortable"
+fontScale = 1
+navPosition = "top"
+fontFamily = "rounded"
+panelShape = "custom:christmas"
+backdrop = "custom:christmas"
+
+[preferences.layout.panelDefaults]
+borderRadius = 14
+shadowDepth = 5
+opacity = 0.93
+
+[preferences.login]
+scene = "custom:christmas"
+title = "Come in from the cold"
+subtitle = "The fire is going. Sign in and warm up."
+buttonLabel = "Ring the bells"
+
+[preferences.brand]
+name = "Winter Lights"
+
+[preferences.menu.customLabels]
+dashboard = "Hearth"
+firewall = "Front gate"
+interfaces = "Chimneys"
+services = "Workshop"
+vpn = "Snow tunnel"
+monitoring = "Lookout"
+nat = "Parcels"
+settings = "Attic"

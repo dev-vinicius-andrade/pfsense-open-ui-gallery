@@ -1,0 +1,329 @@
+# Unofficial fan theme. Not affiliated with or endorsed by the owners of the name.
+# Original artwork only.
+
+[pack]
+formatVersion = 1
+name = "Star Wars (fan theme)"
+author = "dev-vinicius-andrade"
+description = "Desert dusk under two suns, stars overhead and a bold yellow on black. Unofficial fan theme inspired by Star Wars; not affiliated with or endorsed by its owners. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1058
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "inst-star-wars-states"
+x = 0
+y = 0
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-star-wars-leases"
+x = 0
+xPct = 25
+y = 0
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-star-wars-cpu"
+x = 0
+xPct = 50
+y = 0
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-star-wars-mem"
+x = 0
+xPct = 75
+y = 0
+width = "25%"
+height = 250
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-star-wars-traffic"
+x = 0
+y = 266
+width = "66%"
+height = 460
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+y = 742
+width = "66%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+xPct = 66
+y = 266
+width = "34%"
+height = 180
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+xPct = 66
+y = 462
+width = "34%"
+height = 260
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+xPct = 66
+y = 738
+width = "34%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1058
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+y = 1242
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1426
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-star-wars-states"
+ref = "widget:star-wars-states"
+title = "Ships in range"
+
+[[layouts.dashboard.instances]]
+id = "inst-star-wars-leases"
+ref = "widget:star-wars-leases"
+title = "Crew aboard"
+
+[[layouts.dashboard.instances]]
+id = "inst-star-wars-cpu"
+ref = "widget:star-wars-cpu"
+title = "Reactor load"
+
+[[layouts.dashboard.instances]]
+id = "inst-star-wars-mem"
+ref = "widget:star-wars-mem"
+title = "Shield charge"
+
+[[layouts.dashboard.instances]]
+id = "inst-star-wars-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Long-range scan"
+
+[[widgets]]
+id = "star-wars-states"
+type = "config"
+title = "Ships in range"
+description = "Connections"
+refreshInterval = 30
+dataSource = "state-table-size"
+displayType = "stat-card"
+
+[widgets.fieldMapping]
+value = "count"
+
+[[widgets]]
+id = "star-wars-leases"
+type = "config"
+title = "Crew aboard"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[widgets]]
+id = "star-wars-cpu"
+type = "config"
+title = "Reactor load"
+description = "CPU"
+refreshInterval = 30
+dataSource = "system-cpu"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#5cc8ff"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ffa62b"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#ff4d4d"
+label = "Full"
+
+[[widgets]]
+id = "star-wars-mem"
+type = "config"
+title = "Shield charge"
+description = "Memory"
+refreshInterval = 30
+dataSource = "system-memory"
+displayType = "gauge"
+
+[[widgets.thresholds]]
+value = 0
+color = "#5cc8ff"
+label = "Fine"
+
+[[widgets.thresholds]]
+value = 70
+color = "#ffa62b"
+label = "Busy"
+
+[[widgets.thresholds]]
+value = 90
+color = "#ff4d4d"
+label = "Full"
+
+[[customShapes]]
+id = "star-wars"
+name = "Blast door"
+
+[customShapes.corners.topLeft]
+style = "cut"
+size = 24
+
+[customShapes.corners.bottomRight]
+style = "cut"
+size = 24
+
+[customShapes.corners.topRight]
+style = "square"
+size = 0
+
+[customShapes.corners.bottomLeft]
+style = "square"
+size = 0
+
+[customShapes.edges.top]
+style = "notch"
+depth = 5
+width = 140
+
+[[scenes]]
+id = "star-wars"
+name = "Desert Outpost"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#04050b", "#1b1430", "#7a3d1c" ]
+angle = 180
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#ffd27a", "#04050b" ]
+x = 68
+y = 82
+opacity = 0.55
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#ff7b3d", "#04050b" ]
+x = 80
+y = 76
+opacity = 0.4
+
+[[scenes.layers]]
+type = "particles"
+kind = "stars"
+color = "#ffffff"
+density = 34
+size = 0.8
+speed = 0.3
+opacity = 0.7
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "hills"
+color = "#120a07"
+opacity = 0.95
+scale = 1
+speed = 0
+
+[theme]
+scheme = "saga"
+mode = "dark"
+
+[preferences.layout]
+preset = "enterprise"
+density = "compact"
+fontScale = 1
+navPosition = "top"
+fontFamily = "space-grotesk"
+panelShape = "custom:star-wars"
+backdrop = "custom:star-wars"
+
+[preferences.layout.panelDefaults]
+borderRadius = 2
+shadowDepth = 0
+opacity = 0.92
+
+[preferences.login]
+scene = "custom:star-wars"
+title = "Outpost gate"
+subtitle = "A quiet relay at the edge of the dunes. Identify yourself, traveller."
+buttonLabel = "Open the gate"
+usernameLabel = "Call sign"
+
+[preferences.brand]
+name = "Desert Outpost"
+
+[preferences.menu.customLabels]
+dashboard = "Command deck"
+firewall = "Shield array"
+interfaces = "Docking bays"
+services = "Life support"
+vpn = "Jump lanes"
+monitoring = "Scanners"
+nat = "Navigation"
+settings = "Engine room"

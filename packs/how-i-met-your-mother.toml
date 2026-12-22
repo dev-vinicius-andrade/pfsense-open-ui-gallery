@@ -1,0 +1,280 @@
+# Unofficial fan theme. Not affiliated with or endorsed by the owners of the name.
+# Original artwork only.
+
+[pack]
+formatVersion = 1
+name = "How I Met Your Mother (fan theme)"
+author = "dev-vinicius-andrade"
+description = "A late evening in a city bar: amber light, a corner table and a long story. Unofficial fan theme inspired by How I Met Your Mother; not affiliated with or endorsed by its owners. Needs 1.11.0 or later."
+
+[layouts.dashboard]
+pageId = "dashboard"
+version = 2
+canvasWidth = 1920
+canvasHeight = 1504
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 3
+
+[[layouts.dashboard.panels]]
+id = "system-stats"
+x = 0
+y = 0
+width = "62%"
+height = 420
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+chartType = "linear"
+
+[[layouts.dashboard.panels]]
+id = "inst-how-i-met-your-mother-leases"
+x = 0
+xPct = 62
+y = 0
+width = "38%"
+height = 200
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "health"
+x = 0
+y = 436
+width = "100%"
+height = 96
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-how-i-met-your-mother-traffic"
+x = 0
+y = 548
+width = "50%"
+height = 340
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "services"
+x = 0
+y = 904
+width = "50%"
+height = 300
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "grid"
+showDescription = false
+compactMode = true
+
+[[layouts.dashboard.panels]]
+id = "inst-how-i-met-your-mother-states"
+x = 0
+xPct = 50
+y = 548
+width = "50%"
+height = 200
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "inst-how-i-met-your-mother-rules"
+x = 0
+xPct = 50
+y = 764
+width = "50%"
+height = 200
+visible = true
+
+[[layouts.dashboard.panels]]
+id = "gateways"
+x = 0
+xPct = 50
+y = 980
+width = "50%"
+height = 232
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+showAddress = false
+
+[[layouts.dashboard.panels]]
+id = "interfaces"
+x = 0
+y = 1228
+width = "100%"
+height = 260
+visible = true
+
+[layouts.dashboard.panels.componentConfig]
+layout = "table"
+
+[[layouts.dashboard.panels]]
+id = "hero-stats"
+x = 0
+y = 1504
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.panels]]
+id = "version-states"
+x = 0
+y = 1688
+width = "100%"
+height = 168
+visible = false
+
+[[layouts.dashboard.instances]]
+id = "inst-how-i-met-your-mother-leases"
+ref = "widget:how-i-met-your-mother-leases"
+title = "People at the table"
+
+[[layouts.dashboard.instances]]
+id = "inst-how-i-met-your-mother-traffic"
+ref = "monitoring:traffic-graphs"
+title = "Rounds"
+
+[[layouts.dashboard.instances]]
+id = "inst-how-i-met-your-mother-states"
+ref = "widget:how-i-met-your-mother-states"
+title = "Stories running"
+
+[[layouts.dashboard.instances]]
+id = "inst-how-i-met-your-mother-rules"
+ref = "widget:how-i-met-your-mother-rules"
+title = "House rules"
+
+[layouts."custom:how-i-met-your-mother-log"]
+pageId = "custom:how-i-met-your-mother-log"
+version = 2
+canvasWidth = 1920
+canvasHeight = 636
+snapGridSize = 16
+updatedAt = 0
+defaultsVersion = 1
+
+[[layouts."custom:how-i-met-your-mother-log".panels]]
+id = "inst-how-i-met-your-mother-logs"
+x = 0
+y = 0
+width = "100%"
+height = 620
+visible = true
+
+[[layouts."custom:how-i-met-your-mother-log".instances]]
+id = "inst-how-i-met-your-mother-logs"
+ref = "monitoring:live-logs"
+title = "Story so far"
+
+[[customPages]]
+id = "how-i-met-your-mother-log"
+title = "Story so far"
+icon = "Dashboard"
+slug = "how-i-met-your-mother-log"
+
+[[widgets]]
+id = "how-i-met-your-mother-leases"
+type = "config"
+title = "People at the table"
+description = "Devices"
+refreshInterval = 30
+dataSource = "dhcp-leases"
+displayType = "stat-card"
+
+[[widgets]]
+id = "how-i-met-your-mother-states"
+type = "config"
+title = "Stories running"
+description = "Connections"
+refreshInterval = 30
+dataSource = "state-table-size"
+displayType = "stat-card"
+
+[widgets.fieldMapping]
+value = "count"
+
+[[widgets]]
+id = "how-i-met-your-mother-rules"
+type = "config"
+title = "House rules"
+description = "Rules"
+refreshInterval = 30
+dataSource = "firewall-rules-count"
+displayType = "stat-card"
+
+[[scenes]]
+id = "how-i-met-your-mother"
+name = "Last Round"
+
+[[scenes.layers]]
+type = "gradient"
+colors = [ "#0b0f24", "#2a1c33", "#3d2313" ]
+angle = 180
+
+[[scenes.layers]]
+type = "gradient"
+shape = "radial"
+colors = [ "#ffb000", "#0b0f24" ]
+x = 50
+y = 92
+opacity = 0.4
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "skyline"
+color = "#141028"
+opacity = 0.85
+scale = 1.4
+speed = 0
+
+[[scenes.layers]]
+type = "particles"
+kind = "snow"
+color = "#ffe1a8"
+density = 6
+size = 0.6
+speed = 0.2
+opacity = 0.3
+
+[[scenes.layers]]
+type = "pattern"
+pattern = "diagonal"
+color = "#ffb000"
+opacity = 0.05
+scale = 2
+speed = 0
+
+[theme]
+scheme = "amber"
+mode = "dark"
+
+[preferences.layout]
+preset = "relaxed"
+density = "comfortable"
+fontScale = 1
+navPosition = "top"
+fontFamily = "serif"
+panelShape = "ticket"
+backdrop = "custom:how-i-met-your-mother"
+
+[preferences.layout.panelDefaults]
+borderRadius = 10
+shadowDepth = 4
+opacity = 0.93
+
+[preferences.login]
+scene = "custom:how-i-met-your-mother"
+title = "So, where were we?"
+subtitle = "Pull up a chair at the corner table. This story takes a while."
+buttonLabel = "Tell the story"
+
+[preferences.brand]
+name = "Last Round"
+
+[preferences.menu.customLabels]
+dashboard = "The table"
+firewall = "The bouncer"
+interfaces = "Stairways"
+services = "Bar tab"
+vpn = "Back door"
+monitoring = "Story so far"
+nat = "Phone booth"
+settings = "Cellar"
